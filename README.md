@@ -12,6 +12,14 @@
 
 </div>
 
+**一行安装** · [在 Skills.sh 查看](https://www.skills.sh/singmin/toutiao-pilot/toutiao-pilot)
+
+~~~sh
+npx skills add Singmin/toutiao-pilot --skill toutiao-pilot
+~~~
+
+装好后试一句「用头条领航帮我审稿，只标出缺少证据的句子，不发布。」
+
 ## 10 秒看懂它怎么工作
 
 **三个候选只留下一个，稿里两处收益承诺被标出，未结算的阅读单独统计。** 下面是本地演示页的运行录屏，三个独立示例分别使用仓库自带的模拟数据。

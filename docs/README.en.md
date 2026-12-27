@@ -4,6 +4,14 @@
 
 An agent skill for Chinese creator workflows on Toutiao. Discover topics, collect primary evidence, draft an article, review promotional claims in context, and reconcile uncertain submissions before trying again.
 
+**Install** · [View on Skills.sh](https://www.skills.sh/singmin/toutiao-pilot/toutiao-pilot)
+
+~~~sh
+npx skills add Singmin/toutiao-pilot --skill toutiao-pilot
+~~~
+
+Start with a review-only request. No Toutiao login is required for local examples.
+
 ![Offline workflow recorded with bundled sample data](walkthrough.gif)
 
 Open the downloaded [offline demo](demo.html) in your browser or run `python scripts/demo.py` to regenerate it.
