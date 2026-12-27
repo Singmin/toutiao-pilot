@@ -1,16 +1,24 @@
-# Toutiao Pilot · 头条领航
+![Toutiao Pilot · 头条领航｜挑选题、查证据、改稿子、看收益](docs/cover.png)
 
-**头条文章没人看，先换标题，还是先改开头？** 把两篇文章的后台数据交给 AI，先找出读者在哪一步离开，再拿到下一篇可以直接试的改法。
-
-今日头条创作者的开源 Agent Skill。可以只查一篇稿子，也可以让 AI 串起热点选题、图文写作、事实核查、授权发布和收益复盘。
+<div align="center">
 
 [![Offline tests](https://github.com/Singmin/toutiao-pilot/actions/workflows/test.yml/badge.svg)](https://github.com/Singmin/toutiao-pilot/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/Singmin/toutiao-pilot)](https://github.com/Singmin/toutiao-pilot/releases/latest) [![License](https://img.shields.io/badge/license-MIT-16806c)](LICENSE)
 
+**今日头条 AI 运营助手** · 从今天写什么，到下周还值不值得写
+
 **[下载完整 Skill](https://github.com/Singmin/toutiao-pilot/releases/download/v0.1.0/Toutiao-Pilot-Muse-v0.1.0.zip)** · [Muse 单文件版](https://github.com/Singmin/toutiao-pilot/releases/latest/download/MUSE.md) · [复制试用指令](#start) · [离线验证](#demo) · [English](docs/README.en.md)
 
-![模拟诊断。两篇各一万展现、144 次读完。A 点击率较低，先试标题。B 读完率较低，先试开头。](docs/diagnosis.svg)
+</div>
 
-上图按同一账号发布满 24 小时的两篇教程举例。每项横条按该项较高值缩放。只看读完次数，两篇打平。把点击和读完拆开看，下一步就有了两个不同的实验方向。
+## 10 秒看懂它怎么工作
+
+**三个候选只留下一个，稿里两处收益承诺被标出，未结算的阅读单独统计。** 下面是本地演示页的运行录屏，三个独立示例分别使用仓库自带的模拟数据。
+
+![选题、发布前审核和收益复盘的实际运行录屏](docs/walkthrough.gif)
+
+[下载离线演示页](https://raw.githubusercontent.com/Singmin/toutiao-pilot/main/docs/demo.html) · [查看静态首帧](docs/rank.png) · [复现演示](#demo)
+
+将演示页保存为 HTML 后用浏览器打开，点选三个标签即可查看结果，展开底部可看原始 JSON。无需登录。
 
 ## 你卡在哪一步？
 
@@ -44,7 +52,11 @@ B《原图导出教程》有 600 次点击，144 次读完。
 把数据能说明的事和你的猜测分开。
 ~~~
 
-### 一份有用的诊断，应该具体到哪一句？
+### 头条文章没人看，先换标题，还是先改开头？
+
+![模拟诊断。两篇各一万展现、144 次读完。A 点击率较低，先试标题。B 读完率较低，先试开头。](docs/diagnosis.png)
+
+两篇文章的读完次数相同。拆开来看，A 更值得先测标题，B 更值得先测开头。横条按每项较高值缩放。
 
 下面是对上面两篇模拟稿的编辑示范。实际建议取决于正文和历史数据。
 
@@ -72,6 +84,8 @@ B《原图导出教程》有 600 次点击，144 次读完。
 
 助手负责打开来源、判断相关性和打分。脚本负责合并订阅链接、检查分值和排序。下面是仓库里 [三条模拟候选](examples/topics.json) 的实际计算结果。
 
+![运行截图 · 选题打分和去重](docs/rank.png)
+
 | 候选 | 实用 / 证据 / 匹配 / 增量 / 时效 | 处理 |
 | --- | --- | --- |
 | 手机照片原图导出 | 29 + 23 + 19 + 12 + 7 = **90** | 保留，继续查证 |
@@ -98,13 +112,9 @@ B《原图导出教程》有 600 次点击，144 次读完。
 
 ### 03　审稿｜同一句「保证赚钱」，卖课和反诈怎么区分？
 
-[示例稿](examples/draft.json) 的标题是《看到这句话，先别下单》，正文却只有一句「这门课保证赚钱，月入过万。」商业场景开启后，本地扫描器实际返回以下字段节选。
+[示例稿](examples/draft.json) 的标题是《看到这句话，先别下单》，正文却只有一句「这门课保证赚钱，月入过万。」打开商业场景扫描，两处承诺都被标记在第 2 行。
 
-~~~text
-decision   HOLD
-line 2     保证赚钱    commercial-expression.R03
-line 2     月入过万    commercial-expression.R03
-~~~
+![运行截图 · 审核结果 HOLD 和两个命中位置](docs/audit.png)
 
 稿件还缺少证据和审核记录。**HOLD 表示先不提交，平台没有对这篇稿件作出处罚判定。**
 
@@ -128,6 +138,8 @@ line 2     月入过万    commercial-expression.R03
 ### 05　复盘｜两篇共 2,000 阅读，到账 2 元，千次收益就是 1 元吗？
 
 [样例数据](examples/metrics.json) 中，第一篇 800 阅读，已结算 2 元。第二篇 1,200 阅读，尚未结算。
+
+![运行截图 · 阅读中位数与已结算千次收益](docs/report.png)
 
 **已结算样本的千次收益是 2.50 元**，计算为 `2 ÷ 800 × 1000`。两篇的阅读中位数是 1,000。整组的最终收益还不知道。把未结算直接填成 0，可能会让你过早放弃一个值得继续观察的题材。
 
@@ -168,11 +180,14 @@ line 2     月入过万    commercial-expression.R03
 ~~~bash
 git clone https://github.com/Singmin/toutiao-pilot.git
 cd toutiao-pilot
+python scripts/demo.py
 python scripts/feeds.py examples/demo.rss examples/demo.atom
 python scripts/pilot.py rank examples/topics.json
 python scripts/pilot.py report examples/metrics.json
 python -m unittest discover -s tests -v
 ~~~
+
+运行 `python scripts/demo.py` 会重新执行三条命令并生成 `docs/demo.html`。打开终端输出的本地地址即可重现上方演示。
 
 单独验证拦稿。下面这条命令预期返回 `HOLD` 和退出码 `2`。
 
@@ -182,10 +197,8 @@ python scripts/pilot.py check examples/draft.json
 
 [命令与 JSON 格式](references/cli.md) · [技能入口](SKILL.md) · [测试用例](tests) · [头条社区规范](https://baike.toutiao.com/detail/236/238/0) · [头条原创规则](https://baike.toutiao.com/detail/242/243/0?enter_from=left_navigation)
 
-## 这个项目从哪来？
-
-感谢 [social-account-doctor](https://github.com/JuneYaooo/social-account-doctor) 的账号分析方法、[灵造](https://github.com/atian-create/lingzao-skill) 的选词与复盘手册、[yuwen-publish-precheck](https://github.com/yuwen-cool/yuwen-publish-precheck) 的扫描引擎、[content-risk-detector](https://github.com/liuxingqitd/content-risk-detector) 的风险线索，以及 [OpenMAIC](https://github.com/THU-MAIC/OpenMAIC) 的事实核查方法。
-
-新增代码与文档采用 [MIT](LICENSE)。收录文件沿用各自许可。[来源清单](SOURCES.md)列出了五个收录项目、五个设计参考及版本。其他平台的规则仅供排查，最终以头条实际要求为准。
+## 反馈与许可
 
 **想帮忙改进？** 最有用的是一句「被误判的原话」加上前后文。请先匿名化，再到 [Issues](https://github.com/Singmin/toutiao-pilot/issues/new) 写下预期与实际结果。不要上传账号、Cookie 或私人稿件。如果它帮你抓到一句错误承诺，欢迎点个 Star。
+
+[MIT 许可](LICENSE) · [许可与版权说明](SOURCES.md)
