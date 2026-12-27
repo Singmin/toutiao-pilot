@@ -1,4 +1,6 @@
-![Toutiao Pilot](cover.png)
+<p align="center"><img src="https://raw.githubusercontent.com/Singmin/toutiao-pilot/main/docs/cover.png?raw=1" width="100%" alt="Toutiao Pilot"></p>
+
+<h1 align="center">Toutiao Pilot</h1>
 
 An agent skill for Chinese creator workflows on Toutiao. Discover topics, collect primary evidence, draft an article, review promotional claims in context, and reconcile uncertain submissions before trying again.
 

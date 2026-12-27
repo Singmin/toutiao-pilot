@@ -1,4 +1,6 @@
-![Toutiao Pilot · 头条领航｜挑选题、查证据、改稿子、看收益](docs/cover.png)
+<p align="center"><img src="https://raw.githubusercontent.com/Singmin/toutiao-pilot/main/docs/cover.png?raw=1" width="100%" alt="Toutiao Pilot"></p>
+
+<h1 align="center">Toutiao Pilot · 头条领航</h1>
 
 <div align="center">
 
